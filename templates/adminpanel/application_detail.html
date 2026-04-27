@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Detail</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background-color: #b30000;
+            color: white;
+            padding: 18px 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-text h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .header-text p {
+            margin: 4px 0 0;
+            font-size: 14px;
+        }
+        .back-btn {
+            background-color: white;
+            color: #b30000;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background-color: #f0f0f0;
+            color: #8f0000;
+        }
+        .detail-container {
+            margin-top: 35px;
+            margin-bottom: 40px;
+        }
+        .section-box {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-top: 4px solid #b30000;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #b30000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0e0e0;
+        }
+        .field-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #888;
+            margin-bottom: 4px;
+        }
+        .field-value {
+            font-size: 15px;
+            color: #222;
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+        .field-group {
+            margin-bottom: 18px;
+        }
+        .approval-box {
+            background: #fff8f8;
+            border: 2px solid #b30000;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .approval-box h4 {
+            color: #b30000;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .approval-id {
+            font-size: 28px;
+            font-weight: bold;
+            color: #b30000;
+            letter-spacing: 3px;
+            margin: 10px 0;
+        }
+        .btn-approve {
+            background-color: #198754;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .btn-approve:hover {
+            background-color: #157347;
+        }
+        .btn-reject {
+            background-color: #b30000;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .btn-reject:hover {
+            background-color: #8f0000;
+        }
+        .status-approved {
+            background-color: #d1e7dd;
+            color: #0a3622;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #58151c;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .status-pending {
+            background-color: #fff3cd;
+            color: #664d03;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #b30000;
+        }
+        .photo-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #f0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b30000;
+            font-weight: bold;
+            font-size: 36px;
+            border: 3px solid #b30000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-text">
+            <h1>Digital Bus Pass Management System</h1>
+            <p>Government Transport Administration Portal</p>
+        </div>
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="container detail-container">
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Approval ID Box — shown only after approval -->
+        {% if application.approval_id %}
+        <div class="approval-box">
+            <h4>✅ Application Approved</h4>
+            <p style="color:#555; margin-bottom:6px;">Approval ID Generated:</p>
+            <div class="approval-id">{{ application.approval_id }}</div>
+            <p style="color:#888; font-size:13px; margin-top:8px;">
+                This ID has been sent to the student's email.
+            </p>
+        </div>
+        {% endif %}
+
+        <!-- Current Status -->
+        <div class="section-box">
+            <div class="section-title">Application Status</div>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="field-group">
+                        <div class="field-label">Pass Number</div>
+                        <div class="field-value">{{ application.pass_number }}</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="field-group">
+                        <div class="field-label">Application Status</div>
+                        <div class="field-value">
+                            {% if application.status == 'approved' %}
+                                <span class="status-approved">✅ Approved</span>
+                            {% elif application.status == 'rejected' %}
+                                <span class="status-rejected">❌ Rejected</span>
+                            {% else %}
+                                <span class="status-pending">⏳ Pending</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="field-group">
+                        <div class="field-label">Payment Status</div>
+                        <div class="field-value">
+                            {% if application.payment_status == 'completed' %}
+                                <span class="status-approved">✅ Completed</span>
+                            {% else %}
+                                <span class="status-pending">⏳ Pending</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="field-group">
+                        <div class="field-label">Applied On</div>
+                        <div class="field-value">{{ application.created_at|date:"d M Y" }}</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="field-group">
+                        <div class="field-label">Start Date</div>
+                        <div class="field-value">{{ application.start_date }}</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="field-group">
+                        <div class="field-label">End Date</div>
+                        <div class="field-value">{{ application.end_date }}</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="field-group">
+                        <div class="field-label">Amount</div>
+                        <div class="field-value">₹{{ application.amount }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Personal Details -->
+        <div class="section-box">
+            <div class="section-title">Student Personal Details</div>
+            <div class="row align-items-center">
+
+                <!-- Profile Photo -->
+                <div class="col-md-2 text-center mb-3">
+                    {% if application.student.profile_photo %}
+                        <img src="{{ application.student.profile_photo.url }}"
+                             class="profile-photo" alt="Profile Photo">
+                    {% else %}
+                        <div class="photo-placeholder">
+                            {{ application.student.full_name|first|upper }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="col-md-10">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="field-group">
+                                <div class="field-label">Full Name</div>
+                                <div class="field-value">{{ application.student.full_name }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="field-group">
+                                <div class="field-label">Phone Number</div>
+                                <div class="field-value">
+                                    {{ application.student.phone_number|default:"Not provided" }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="field-group">
+                                <div class="field-label">Gender</div>
+                                <div class="field-value">
+                                    {{ application.student.gender|default:"Not provided" }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="field-group">
+                                <div class="field-label">Age</div>
+                                <div class="field-value">
+                                    {{ application.student.age|default:"Not provided" }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="field-group">
+                                <div class="field-label">Aadhaar Number</div>
+                                <div class="field-value">
+                                    {{ application.student.aadhaar_number|default:"Not provided" }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="field-group">
+                                <div class="field-label">Student ID</div>
+                                <div class="field-value">{{ application.student.student_id }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-md-8">
+                    <div class="field-group">
+                        <div class="field-label">Address</div>
+                        <div class="field-value">{{ application.student.address }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="field-group">
+                        <div class="field-label">Postal Code</div>
+                        <div class="field-value">
+                            {{ application.student.postal_code|default:"Not provided" }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Details -->
+        <div class="section-box">
+            <div class="section-title">Academic Details</div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="field-group">
+                        <div class="field-label">College Name</div>
+                        <div class="field-value">{{ application.student.college_name }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="field-group">
+                        <div class="field-label">Branch</div>
+                        <div class="field-value">
+                            {{ application.student.branch|default:"Not provided" }}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="field-group">
+                        <div class="field-label">Year of Study</div>
+                        <div class="field-value">{{ application.student.year_of_study }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Route Details -->
+        <div class="section-box">
+            <div class="section-title">Route Details</div>
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="field-group">
+                        <div class="field-label">From</div>
+                        <div class="field-value">{{ application.student.route_from }}</div>
+                    </div>
+                </div>
+                <div class="col-md-2 text-center" style="font-size:24px; color:#b30000; padding-top:20px;">
+                    →
+                </div>
+                <div class="col-md-5">
+                    <div class="field-group">
+                        <div class="field-label">To</div>
+                        <div class="field-value">{{ application.student.route_to }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents -->
+        <div class="section-box">
+            <div class="section-title">Uploaded Documents</div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="field-group">
+                        <div class="field-label">Study Certificate</div>
+                        <div class="field-value">
+                            {% if application.student.study_certificate %}
+                                <a href="{{ application.student.study_certificate.url }}"
+                                   target="_blank"
+                                   style="color:#b30000; font-weight:600;">
+                                    View Document
+                                </a>
+                            {% else %}
+                                <span style="color:#aaa;">Not uploaded</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="field-group">
+                        <div class="field-label">SSC Certificate</div>
+                        <div class="field-value">
+                            {% if application.student.ssc_certificate %}
+                                <a href="{{ application.student.ssc_certificate.url }}"
+                                   target="_blank"
+                                   style="color:#b30000; font-weight:600;">
+                                    View Document
+                                </a>
+                            {% else %}
+                                <span style="color:#aaa;">Not uploaded</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="field-group">
+                        <div class="field-label">Renewal Requested</div>
+                        <div class="field-value">
+                            {% if application.renewal_requested %}
+                                <span class="badge bg-warning text-dark">Yes</span>
+                            {% else %}
+                                <span class="badge bg-secondary">No</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Approve / Reject Buttons -->
+        {% if application.status != 'approved' and application.status != 'rejected' %}
+        <div class="section-box text-center">
+            <div class="section-title">Admin Action</div>
+            <p style="color:#666; margin-bottom:20px;">
+                Review the application above and take action.
+                Approving will auto-generate an Approval ID and notify the student by email.
+            </p>
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" name="action" value="approve" class="btn-approve">
+                    ✅ Approve Application
+                </button>
+                <button type="submit" name="action" value="reject" class="btn-reject">
+                    ❌ Reject Application
+                </button>
+            </form>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

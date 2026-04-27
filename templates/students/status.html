@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="mb-4">Bus Pass Status</h2>
+
+    {% if bus_pass %}
+
+        <p><strong>Pass Number:</strong> {{ bus_pass.pass_number }}</p>
+
+        <p><strong>Status:</strong> {{ bus_pass.status }}</p>
+
+        <p><strong>Start Date:</strong> {{ bus_pass.start_date }}</p>
+
+        <p><strong>End Date:</strong> {{ bus_pass.end_date }}</p>
+
+        <p><strong>Amount:</strong> ₹{{ bus_pass.amount }}</p>
+
+        {% if bus_pass.approval_id %}
+            <p>
+                <strong>Approval ID:</strong>
+                {{ bus_pass.approval_id }}
+            </p>
+        {% endif %}
+
+        {% if bus_pass.final_pass_generated %}
+            <p class="text-success">
+                <strong>Final Bus Pass:</strong> Generated
+            </p>
+        {% else %}
+            <p class="text-warning">
+                <strong>Final Bus Pass:</strong> Not Generated Yet
+            </p>
+        {% endif %}
+
+        {% if bus_pass.qr_code %}
+            <h4 class="mt-4">Your QR Code</h4>
+            <img
+            src="{{ bus_pass.qr_code.url }}"
+            width="200"
+            class="img-thumbnail"
+            >
+        {% endif %}
+
+    {% else %}
+
+        <p>No bus pass application found.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

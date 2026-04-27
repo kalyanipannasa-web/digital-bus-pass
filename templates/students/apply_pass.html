@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Bus Pass Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .form-container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            border-top: 5px solid #b30000;
+        }
+
+        h2 {
+            text-align: center;
+            color: #b30000;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #b30000;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            background: #b30000;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #8f0000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>Apply for Student Bus Pass</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Full Name</label>
+        {{ form.full_name }}
+
+        <label>Phone Number</label>
+        {{ form.phone_number }}
+
+        <label>Aadhaar Number</label>
+        {{ form.aadhaar_number }}
+
+        <label>Gender</label>
+        {{ form.gender }}
+
+        <label>Age</label>
+        {{ form.age }}
+
+        <label>Address</label>
+        {{ form.address }}
+
+        <label>Postal Code</label>
+        {{ form.postal_code }}
+
+        <label>Route From</label>
+        {{ form.route_from }}
+
+        <label>Route To</label>
+        {{ form.route_to }}
+
+        <label>College Name</label>
+        {{ form.college_name }}
+
+        <label>Branch</label>
+        {{ form.branch }}
+
+        <label>Year of Study</label>
+        {{ form.year_of_study }}
+
+        <label>Student ID</label>
+        {{ form.student_id }}
+
+        <label>Profile Photo</label>
+        {{ form.profile_photo }}
+
+        <label>Study Certificate</label>
+        {{ form.study_certificate }}
+
+        <label>SSC Certificate</label>
+        {{ form.ssc_certificate }}
+
+        <button type="submit">
+            Submit Application
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>
