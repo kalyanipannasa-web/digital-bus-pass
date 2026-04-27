@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+        .header { background-color: #b30000; color: white; padding: 18px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { margin: 0; font-size: 22px; font-weight: bold; }
+        .header-btns { display: flex; gap: 10px; }
+        .back-btn { background-color: white; color: #b30000; padding: 8px 20px; border-radius: 6px; font-weight: 700; font-size: 14px; text-decoration: none; }
+        .back-btn:hover { background-color: #f0f0f0; color: #8f0000; }
+        .logout-btn { background-color: transparent; color: white; border: 2px solid white; padding: 8px 20px; border-radius: 6px; font-weight: 700; font-size: 14px; text-decoration: none; }
+        .logout-btn:hover { background-color: white; color: #b30000; }
+        .main-container { max-width: 450px; margin: 50px auto 60px; padding: 0 15px; }
+        .qr-card { background: white; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); overflow: hidden; }
+        .qr-card-header { background: #b30000; color: white; padding: 18px 25px; text-align: center; }
+        .qr-card-header h3 { margin: 0; font-size: 20px; font-weight: bold; }
+        .qr-card-header p { margin: 5px 0 0; font-size: 13px; opacity: 0.85; }
+        .qr-body { padding: 30px; text-align: center; }
+        .student-info { margin-bottom: 20px; }
+        .student-info .name { font-size: 18px; font-weight: bold; color: #222; }
+        .student-info .pass-no { font-size: 13px; color: #888; margin-top: 4px; }
+        .qr-wrapper { background: #fff8f8; border: 2px dashed #b30000; border-radius: 12px; padding: 20px; display: inline-block; margin-bottom: 15px; }
+        .qr-wrapper img { width: 230px; height: 230px; border: 2px solid #b30000; border-radius: 6px; background: white; padding: 5px; display: block; }
+        .scan-label { font-size: 15px; font-weight: bold; color: #b30000; margin-top: 12px; }
+        .scan-sublabel { font-size: 12px; color: #888; margin-top: 4px; margin-bottom: 20px; }
+        .validity-row { display: flex; justify-content: space-between; background: #f9f9f9; border-radius: 8px; padding: 12px 20px; margin-bottom: 15px; }
+        .validity-item { text-align: center; }
+        .validity-item .label { font-size: 10px; font-weight: bold; color: #aaa; text-transform: uppercase; margin-bottom: 3px; }
+        .validity-item .value { font-size: 14px; font-weight: bold; color: #333; }
+        .route-badge { background: #fff8f8; border: 1px solid #f0e0e0; border-radius: 8px; padding: 10px 20px; margin-bottom: 15px; font-size: 15px; font-weight: bold; color: #b30000; }
+        .valid-badge { background: #d1e7dd; color: #0a3622; padding: 8px 25px; border-radius: 20px; font-weight: 700; font-size: 14px; display: inline-block; margin-bottom: 20px; }
+        .expired-badge { background: #f8d7da; color: #58151c; padding: 8px 25px; border-radius: 20px; font-weight: 700; font-size: 14px; display: inline-block; margin-bottom: 20px; }
+        .pass-btn { width: 100%; background: #b30000; color: white; border: none; padding: 13px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; text-decoration: none; display: block; text-align: center; }
+        .pass-btn:hover { background: #8f0000; color: white; }
+        .qr-footer { background: #f9f9f9; padding: 12px 25px; text-align: center; border-top: 1px dashed #eee; font-size: 11px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Andhra Pradesh State Road Transport Corporation</h1>
+    <div class="header-btns">
+        <a href="{% url 'view_pass' %}" class="back-btn">← My Pass</a>
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="qr-card">
+
+        <div class="qr-card-header">
+            <h3>📱 Conductor Verification</h3>
+            <p>Show this QR code to the bus conductor</p>
+        </div>
+
+        <div class="qr-body">
+
+            <div class="student-info">
+                <div class="name">{{ bus_pass.student.full_name }}</div>
+                <div class="pass-no">Pass No: {{ bus_pass.pass_number }}</div>
+            </div>
+
+            {% if bus_pass.qr_code %}
+            <div class="qr-wrapper">
+                <img src="{{ bus_pass.qr_code.url }}" alt="QR Code">
+            </div>
+            <div class="scan-label">📷 Scan to Verify</div>
+            <div class="scan-sublabel">Ask conductor to scan this code</div>
+            {% else %}
+            <div style="color:#aaa; padding:40px; font-size:14px;">
+                QR Code not generated yet
+            </div>
+            {% endif %}
+
+            <div class="route-badge">
+                🚌 {{ bus_pass.student.route_from }} → {{ bus_pass.student.route_to }}
+            </div>
+
+            <div class="validity-row">
+                <div class="validity-item">
+                    <div class="label">Valid From</div>
+                    <div class="value">{{ bus_pass.start_date }}</div>
+                </div>
+                <div class="validity-item">
+                    <div class="label">Valid To</div>
+                    <div class="value">{{ bus_pass.end_date }}</div>
+                </div>
+            </div>
+
+            {% if is_expired %}
+                <span class="expired-badge">❌ Pass Expired</span>
+            {% else %}
+                <span class="valid-badge">✅ Valid Pass</span>
+            {% endif %}
+
+            <a href="{% url 'view_pass' %}" class="pass-btn">
+                ← Back to My Pass
+            </a>
+
+        </div>
+
+        <div class="qr-footer">
+            Issued by APSRTC Digital Bus Pass System
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

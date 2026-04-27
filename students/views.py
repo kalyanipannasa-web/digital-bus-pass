@@ -206,10 +206,16 @@ def student_dashboard(request):
         user=request.user
     ).first()
 
+    from notifications.models import Notification
+    notifications = Notification.objects.filter(
+        user=request.user
+    ).order_by('-created_at')[:5]
+
     context = {
         'bus_pass': bus_pass,
         'student': student,
         'user': request.user,
+        'notifications': notifications,
     }
 
     return render(request, 'students/dashboard.html', context)

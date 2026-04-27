@@ -56,10 +56,6 @@
             .pass-fields { gap: 8px; margin-bottom: 10px; }
             .field-label { font-size: 9px; }
             .field-value { font-size: 11px; }
-            .qr-section { margin-top: 8px; padding: 10px; }
-            .qr-section img { width: 150px; height: 150px; }
-            .qr-label { font-size: 12px; margin-top: 6px; }
-            .qr-sublabel { font-size: 10px; }
             .pass-footer { padding: 8px 15px; }
             .valid-badge { font-size: 11px; padding: 4px 12px; }
             .pass-header { padding: 12px 15px; }
@@ -160,21 +156,7 @@
                 </div>
             </div>
 
-            <!-- QR Code -->
-            {% if bus_pass.qr_code %}
-            <div class="qr-section">
-                <div style="font-size:13px; color:#888; margin-bottom:8px; font-weight:600;">
-                    🔍 CONDUCTOR VERIFICATION
-                </div>
-                <img src="{{ bus_pass.qr_code.url }}" alt="QR Code">
-                <div class="qr-label">📱 Scan QR Code to Verify Pass</div>
-                <div class="qr-sublabel">
-                    Valid: {{ bus_pass.start_date }} → {{ bus_pass.end_date }}
-                </div>
-            </div>
-            {% endif %}
-
-        </div>
+            
 
         <!-- Pass Footer -->
         <div class="pass-footer">

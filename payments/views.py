@@ -151,3 +151,16 @@ def view_pass(request):
     return render(request, 'payments/pass.html', {
         'bus_pass': bus_pass
     })
+@login_required(login_url='login')
+def qr_view(request):
+    bus_pass = BusPass.objects.filter(
+        student__user=request.user,
+        payment_status='completed'
+    ).first()
+
+    if not bus_pass:
+        return redirect('payment')
+
+    return render(request, 'payments/qr_code.html', {
+        'bus_pass': bus_pass
+    })
